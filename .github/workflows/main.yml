@@ -1,0 +1,35 @@
+name: Compilar Ejecutable
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar pnpm
+        run: npm install -g pnpm
+
+      - name: Ejecutar compilación
+        run: .\build.cmd
+
+      - name: Subir ejecutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wand-Enhancer-Build
+          path: |
+            WandEnhancer/bin/Release/**/*.exe
+            dist/**/*
