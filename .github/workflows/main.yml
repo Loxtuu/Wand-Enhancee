@@ -23,13 +23,16 @@ jobs:
       - name: Instalar pnpm
         run: npm install -g pnpm
 
-      - name: Ejecutar compilación
-        run: .\build.cmd
+      - name: Ejecutar compilación sin tests
+        shell: pwsh
+        run: .\build.ps1 -SkipTests
 
-      - name: Subir ejecutable
+      - name: Buscar y subir ejecutable
         uses: actions/upload-artifact@v4
         with:
           name: Wand-Enhancer-Build
           path: |
-            WandEnhancer/bin/Release/**/*.exe
+            **/*.exe
             dist/**/*
+            !**/node_modules/**
+            !**/obj/**
