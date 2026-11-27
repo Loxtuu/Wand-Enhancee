@@ -23,9 +23,12 @@ jobs:
       - name: Instalar pnpm
         run: npm install -g pnpm
 
-      - name: Ejecutar compilación sin tests
+      - name: Corregir referencia en CLAUDE.md
         shell: pwsh
-        run: .\build.ps1 -SkipTests
+        run: (Get-Content CLAUDE.md) -replace 'Core/EnhancerConfig\.cs', '' | Set-Content CLAUDE.md
+
+      - name: Ejecutar compilación
+        run: .\build.cmd
 
       - name: Buscar y subir ejecutable
         uses: actions/upload-artifact@v4
